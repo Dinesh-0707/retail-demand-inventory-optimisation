@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rdie"
+version = "0.1.0"
+description = "Retail demand forecasting, uncertainty and inventory optimisation engine (M5 format)"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas", "pyarrow", "duckdb", "scipy", "statsmodels",
+  "lightgbm", "scikit-learn", "joblib",
+]
+
+[project.optional-dependencies]
+api = ["fastapi", "uvicorn", "httpx"]
+dev = ["pytest", "fastapi", "httpx", "uvicorn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

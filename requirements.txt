@@ -1,0 +1,12 @@
+numpy
+pandas>=2.2
+pyarrow
+duckdb
+scipy
+statsmodels
+lightgbm
+scikit-learn
+joblib
+fastapi
+uvicorn
+httpx

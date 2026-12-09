@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: rdie
+Version: 0.1.0
+Summary: Retail demand forecasting, uncertainty and inventory optimisation engine (M5 format)
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: pyarrow
+Requires-Dist: duckdb
+Requires-Dist: scipy
+Requires-Dist: statsmodels
+Requires-Dist: lightgbm
+Requires-Dist: scikit-learn
+Requires-Dist: joblib
+Provides-Extra: api
+Requires-Dist: fastapi; extra == "api"
+Requires-Dist: uvicorn; extra == "api"
+Requires-Dist: httpx; extra == "api"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: fastapi; extra == "dev"
+Requires-Dist: httpx; extra == "dev"
+Requires-Dist: uvicorn; extra == "dev"

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+data/raw/
+data/processed/
+data/outputs/*.npz
+data/outputs/*.parquet
+node_modules/
+dashboard/dist/
+*.duckdb
