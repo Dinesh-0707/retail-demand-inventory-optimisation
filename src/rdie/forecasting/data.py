@@ -20,8 +20,8 @@ class Dataset:
     def __init__(self, con):
         self.dim = con.sql("SELECT * FROM dim_series ORDER BY series_id").df()
         self.series_ids = self.dim.series_id.tolist()
-        self.n_days = int(con.sql("SELECT n_days FROM meta").fetchone()[0])
-        self.n_cal = int(con.sql("SELECT n_cal_days FROM meta").fetchone()[0])
+        self.n_days = int(con.execute("SELECT n_days FROM meta").fetchall()[0][0])
+        self.n_cal = int(con.execute("SELECT n_cal_days FROM meta").fetchall()[0][0])
         f = con.sql("SELECT * FROM features ORDER BY series_id, d_idx").df()
         for col, name in [("cat_id", "cat_code"), ("dept_id", "dept_code"), ("store_id", "store_code"),
                           ("state_id", "state_code"), ("item_id", "item_code")]:

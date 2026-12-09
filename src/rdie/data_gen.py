@@ -28,7 +28,7 @@ CATS = {
 
 def _nth_weekday(year: int, month: int, weekday: int, n: int) -> pd.Timestamp:
     d = pd.Timestamp(year, month, 1)
-    d += pd.Timedelta(days=(weekday - d.weekday()) % 7)
+    d += pd.Timedelta(days=(weekday - d.day_of_week) % 7)
     return d + pd.Timedelta(weeks=n - 1)
 
 
@@ -37,7 +37,7 @@ def build_calendar(n_total: int, start: str = "2011-01-29") -> pd.DataFrame:
     cal = pd.DataFrame({"date": dates})
     cal["wm_yr_wk"] = 11101 + np.arange(n_total) // 7
     cal["weekday"] = dates.day_name()
-    cal["wday"] = ((dates.weekday + 2) % 7) + 1          # M5: Saturday = 1
+    cal["wday"] = ((dates.day_of_week + 2) % 7) + 1          # M5: Saturday = 1
     cal["month"] = dates.month
     cal["year"] = dates.year
     cal["d"] = [f"d_{i + 1}" for i in range(n_total)]
@@ -121,7 +121,7 @@ def generate(out_dir: str | Path, n_items: int = 100, n_days: int = 1100, horizo
     # ---- demand multipliers ----
     t = np.arange(n_total)
     doy = cal["date"].dt.dayofyear.to_numpy()
-    wd = cal["date"].dt.weekday.to_numpy()
+    wd = cal["date"].dt.day_of_week.to_numpy()
     dow = np.array([CATS[c]["dow"] for c in meta.cat_id])[:, wd]                 # S x n_total
     seas = 1 + season_amp[:, None] * np.sin(2 * np.pi * (doy[None, :] - phase[:, None]) / 365.25)
     tr = 1 + trend[:, None] * t[None, :] / 365.0
