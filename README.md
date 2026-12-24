@@ -1,6 +1,6 @@
-![Retail Demand and Inventory Optimisation: From demand forecasts to replenishment decisions and their cost](docs/assets/banner.svg)
+![Retail Demand & Inventory Optimisation: From demand forecasts to replenishment decisions and their cost](docs/assets/banner.svg)
 
-# Retail Demand and Inventory Optimisation
+# Retail Demand & Inventory Optimisation
 
 **From demand forecasts to replenishment decisions and their cost**
 
