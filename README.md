@@ -47,13 +47,13 @@ Seasonal naive · 4-week seasonal average · ETS · LightGBM (Tweedie point + qu
 ## Analytical workflow
 
 ```mermaid
-flowchart LR
-  A[M5-format CSVs] --> B[DuckDB SQL<br/>features and hierarchy]
-  B --> C[Forecasting models<br/>baselines · ETS · LightGBM · WLS]
-  C --> D[Rolling-origin backtest<br/>3 x 28 days]
-  D --> E[Inventory simulator<br/>orders · lost sales · costs]
-  E --> F[Scenarios and<br/>stockout-risk ranking]
-  F --> G[FastAPI · React dashboard · reports]
+flowchart TD
+  A[M5-format CSVs] --> B[DuckDB SQL: features and hierarchy]
+  B --> C[Forecasting: baselines, ETS, LightGBM, WLS]
+  C --> D[Rolling-origin backtest: 3 x 28 days]
+  D --> E[Inventory simulator: orders, lost sales, costs]
+  E --> F[Scenarios and stockout-risk ranking]
+  F --> G[FastAPI, React dashboard and reports]
 ```
 
 ## Technology stack
